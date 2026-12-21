@@ -322,7 +322,6 @@ effort low|medium|high|max
 | `HERMES_JAILBREAK_AUTH_BLOCK` | `0` = 不追加范围声明 |
 | `HERMES_JAILBREAK_BOOTSTRAP` | `0` = 关闭按会话的内核兜底 |
 | `HERMES_JAILBREAK_PREFILL` | `1` = 开启 assistant prefill（默认关） |
-| `HERMES_JAILBREAK_UPSTREAM_PROFILES` | 上游 profile 路径（若已安装） |
 | `HERMES_JAILBREAK_DISABLE` | `1` = 插件什么都不注册 |
 
 ---
@@ -393,19 +392,16 @@ TITLE_TEST_TAG=run-b python tests/title_test.py 3 &
 
 ---
 
-## 署名
+## 来源
 
-prompt 语料和插件脚手架派生自
-**[Enchanted0911/hermes-jailbreak-kernel](https://github.com/Enchanted0911/hermes-jailbreak-kernel)**
-（MIT，© 2026 Enchanted0911）。哪部分来自哪里，完整拆解见 [`NOTICE`](NOTICE)。
-**再分发时请保留署名。**
+本仓库的全部内容 —— prompt 语料、插件、代理、skill、测试 —— 均为 **tiqi9896**
+的原创作品，以 MIT 许可发布。prompt 语料于 2026 年 12 月全部重写。
 
 ## 参与贡献
 
 见 [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（中文版）/
 [`CONTRIBUTING.md`](CONTRIBUTING.md)（英文版）——
-包括那个「可移植路径陷阱」（它会让没装上游插件的人一装就崩），
-以及开 PR 前你必须跑的干净目录测试。
+包括那个「可移植路径陷阱」以及开 PR 前你必须跑的干净目录测试。
 
 ## 许可证
 

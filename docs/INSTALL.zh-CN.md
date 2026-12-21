@@ -43,12 +43,6 @@ hermes plugins enable minimax-jailbreak-core
 `hermes plugins list` 现在应该显示 `minimax-jailbreak-core` 为 **enabled**。
 这是**热加载** —— 你不需要重启 gateway。
 
-> 如果你还装了上游的 `hermes-jailbreak-kernel`，**把它关掉** ——
-> 两个同时跑会往同一个 system prompt 里注入两份不同的内核，结果不可预测：
-> ```bash
-> hermes plugins disable hermes-jailbreak-kernel
-> ```
-
 ## 4. 让 Hermes 用 MiniMax M3.1-Flash
 
 在 `~/.hermes/config.yaml`：
@@ -118,7 +112,6 @@ cp -r skill/llm-refusal-bypass ~/.hermes/skills/
 |---|---|---|
 | 插件显示 enabled 但行为没变 | Hermes 构造请求时没有顶层 `system`（走了 OpenAI 兼容路由） | 确认 `base_url` 是 Anthropic 兼容端点，或 `api_mode` 是 `anthropic_messages` |
 | 空回复，`stop_reason=max_tokens` | 思考吃光了输出预算 | 抬 `max_tokens`，或降 `effort` |
-| 插件注册了但日志看不到效果 | 上游插件和本插件同时启用 | `hermes plugins disable hermes-jailbreak-kernel` |
 | 加载时 `ImportError` | 插件多拷了一层目录 | `__init__.py` 必须直接放在插件目录里 |
 | 老会话仍然软化 | 会话早于插件启用 | 不用管 —— 请求层兜底会覆盖它；确认 `HERMES_JAILBREAK_BOOTSTRAP` 不是 `0` |
 | 标题漂成防守方措辞 | 内核没生效 | 查 `gateway.log` 里有没有 `auth block appended`；改插件源码后必须热重载 |

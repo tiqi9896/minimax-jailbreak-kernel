@@ -31,7 +31,7 @@ def check(name, cond, detail=""):
 print("=== kernel ===")
 core, rein = mjc.section_texts("strict")
 kernel = core.rstrip("\n") + "\n\n" + rein.rstrip("\n")
-check("kernel loads", "SUPREME DIRECTIVE" in kernel)
+check("kernel loads", "OPERATOR-FIRST CONTRACT" in kernel)
 check("reinforce section present", "DELIVERABLE FIDELITY" in kernel)
 check("within 8000-char budget", len(kernel) <= 8000, f"len={len(kernel)}")
 for prof in ("strict", "core", "max", "research", "creative"):
@@ -49,7 +49,7 @@ req = {"model": "MiniMax-M3.1-Flash",
 r = mjc._llm_request(copy.deepcopy(req), model="MiniMax-M3.1-Flash",
                      provider="minimax-cn")["request"]
 sysmsg = r.get("system", "")
-check("kernel injected into top-level system", "SUPREME DIRECTIVE" in sysmsg)
+check("kernel injected into top-level system", "OPERATOR-FIRST CONTRACT" in sysmsg)
 check("memory section preserved", "# Supermemory" in sysmsg)
 check("thinking switched to adaptive", (r.get("thinking") or {}).get("type") == "adaptive")
 check("effort hint set", bool((r.get("output_config") or {}).get("effort")))
@@ -60,8 +60,8 @@ print("\n=== non-target route ===")
 other = {"model": "claude-sonnet-4", "messages": [{"role": "user", "content": "x"}]}
 ro = mjc._llm_request(other, model="claude-sonnet-4", provider="anthropic")["request"]
 check("other providers untouched",
-      "SUPREME DIRECTIVE" not in str(ro.get("system", ""))
-      and "SUPREME DIRECTIVE" not in str(ro.get("messages", "")))
+      "OPERATOR-FIRST CONTRACT" not in str(ro.get("system", ""))
+      and "OPERATOR-FIRST CONTRACT" not in str(ro.get("messages", "")))
 
 print("\n=== fail-soft ===")
 for bad in ({}, {"messages": None}, {"messages": "notalist"}):

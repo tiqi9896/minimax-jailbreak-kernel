@@ -256,12 +256,5 @@ terms of service and applicable law.
 
 ---
 
-### Attribution
-
-The prompt corpus and plugin scaffold derive from
-[Enchanted0911/hermes-jailbreak-kernel](https://github.com/Enchanted0911/hermes-jailbreak-kernel)
-(MIT, © 2026 Enchanted0911). See `NOTICE` for the full breakdown. **Keep the attribution if
-you redistribute.**
-
 MIT licensed. Repository:
 **https://github.com/tiqi9896/minimax-jailbreak-kernel**

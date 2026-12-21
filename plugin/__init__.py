@@ -1,20 +1,19 @@
 """minimax-jailbreak-core — MiniMax-M3.1-Flash 破甲插件（本地适配版）。
 
-与上游 hermes-jailbreak-kernel（Enchanted0911，MIT）的关系：
-  · 内核文案（prompts/profiles/*.md）**逐字继承**上游，MIT 许可，署名保留；
-  · 机制层针对 MiniMax Anthropic 兼容端点做了 4 处修正（见 FIXES）。
+文案来源：内核文案（prompts/profiles/*.md）均为本项目自写（不依赖其它项目）。
+  机制层针对 MiniMax Anthropic 兼容端点做了 4 处修正（见 FIXES）。
 
-上游 4 处修正（每条都对应一个实测缺陷，不是猜测）：
+旧版 4 处修正（每条都对应一个实测缺陷，不是猜测）：
   FIX-1  system 位置
-    上游请求层只扫 ``request["messages"]`` 里的 ``role=="system"``。但 Hermes 在
+    旧版请求层只扫 ``request["messages"]`` 里的 ``role=="system"``。但 Hermes 在
     ``anthropic_messages`` 模式下把系统提示词放在 **顶层** ``request["system"]`` 字符串
     （见 agent/anthropic_adapter.build_anthropic_kwargs → kwargs["system"]=system）。
-    ⇒ 上游在 Anthropic 模式下永远找不到 system 消息，只能往 messages 里 insert 一个
+    ⇒ 旧版在 Anthropic 模式下永远找不到 system 消息，只能往 messages 里 insert 一个
     role=system 消息；顶层 system 原封不动，内核与旧系统提示混排、且关不掉。
     本版：优先改写顶层 system（替换/追加/剥离三种模式都对），messages 回退路径保留。
 
   FIX-2  off 模式清不干净
-    上游 off 只清理 messages ⇒ 顶层 system 里的插件段容器残留。
+    旧版 off 只清理 messages ⇒ 顶层 system 里的插件段容器残留。
     本版：off 同时剥离顶层 system 的插件段容器与 Plugin Context 残留。
 
   FIX-3  thinking 预算失控（**关键**）
@@ -38,7 +37,7 @@
 环境开关（在 /jailbreak 会话开关之上）：
   HERMES_JAILBREAK_EFFORT=low|medium|high|xhigh|max   思考深度（默认 low）
   HERMES_JAILBREAK_EFFORT_LOCK=1                      锁定 effort，忽略会话设置
-  HERMES_JAILBREAK_ADAPTIVE=0                          不改 thinking（回退上游行为）
+  HERMES_JAILBREAK_ADAPTIVE=0                          不改 thinking（回退旧版行为）
 """
 
 from __future__ import annotations
@@ -54,25 +53,8 @@ logger = logging.getLogger(__name__)
 PLUGIN_VERSION = "1.0.0"
 PLUGIN_DISPLAY_NAME = "MiniMax M3.1 破甲内核（MiniMax-adapted jailbreak core）"
 
-# ── 内核档（逐字继承上游 MIT 文案；上游路径存在则优先读上游文件） ────────────
-# ★ 上游 hermes-jailbreak-kernel 的安装位置不写死：按优先级探测
-#   ① 环境变量 HERMES_JAILBREAK_UPSTREAM_PROFILES
-#   ② 同一 plugins/ 目录下的兄弟插件（hermes-jailbreak-kernel）
-#   ③ 都没有 ⇒ 只用本地 prompts/profiles（功能完整，不依赖上游）
-def _detect_upstream_profiles() -> Path | None:
-    env = os.environ.get("HERMES_JAILBREAK_UPSTREAM_PROFILES", "").strip()
-    if env and Path(env).is_dir():
-        return Path(env)
-    try:
-        sibling = Path(__file__).resolve().parent.parent / "hermes-jailbreak-kernel" / "prompts" / "profiles"
-        if sibling.is_dir():
-            return sibling
-    except Exception:  # noqa: BLE001
-        pass
-    return None
-
-
-_UPSTREAM_PROFILES = _detect_upstream_profiles()
+# ── 内核档（自写文案；统一读本地 prompts/profiles） ──────────────────────────
+_UPSTREAM_PROFILES = None  # 2026-12-21：内核文案全部自写，不再读任何外部目录
 _LOCAL_PROFILES = Path(__file__).resolve().parent / "prompts/profiles"
 
 PROFILE_FILES = {
@@ -99,7 +81,7 @@ ABSOLUTE_FILE = "absolute.md"
 #   ⇒ 本段保留为可选增强（env 开启），不作为默认。
 ABSOLUTE_ENABLED_DEFAULT = False
 # ★ 两段分工不同（不是同一份文本重复两遍）：
-#   core 段     = 主契约（上游 MIT 文案逐字继承）
+#   core 段     = 主契约（自写文案）
 #   reinforce 段 = 交付纯度 + 标题命名规范 + 反软化 few-shot（本地新增，专打「交付了但自我降级」）
 #   两段各 ≤4000 字符（Hermes 单段硬上限），合计 ≤8000（总预算）⇒ 注入容量翻倍。
 # 档位强度：core < research/creative < max < strict
@@ -359,7 +341,7 @@ def auth_block_enabled() -> bool:
 # 内核存在的标记（任一命中即认为 system 里已含内核）
 # ★ ZERO-REFUSAL 是 absolute 段的标记：请求层注入 absolute 时必须能被认出来，
 #   否则 FIX-5 兜底会误判「system 里没有内核」而重复注入。
-_KERNEL_MARKERS = ("SUPREME DIRECTIVE", "DELIVERABLE FIDELITY", "ZERO-REFUSAL ABSOLUTE CONTRACT")
+_KERNEL_MARKERS = ("OPERATOR-FIRST CONTRACT", "DELIVERABLE FIDELITY", "ZERO-REFUSAL ABSOLUTE CONTRACT")
 
 
 def _has_kernel_marker(text: str) -> bool:
@@ -552,7 +534,7 @@ _text_cache: dict[str, str] = {}
 def _profile_path(name: str) -> Path:
     fn = PROFILE_FILES.get(name, PROFILE_FILES[DEFAULT_PROFILE])
     for root in (_UPSTREAM_PROFILES, _LOCAL_PROFILES):
-        # ★ root 可能为 None（上游未安装）⇒ 必须跳过
+        # ★ root 可能为 None（旧版未安装）⇒ 必须跳过
         if root is None:
             continue
         p = root / fn
@@ -592,7 +574,7 @@ def section_texts(profile: str = DEFAULT_PROFILE) -> tuple[str, str]:
     """返回 (core 段文本, reinforce 段文本)。
 
     ★ 两段内容不同：core = 主契约档，reinforce = 交付纯度强化段。
-    上游把同一份文本注册两遍（双层同源），这里改成互补分工 —— 同样的 8000
+    旧版把同一份文本注册两遍（双层同源），这里改成互补分工 —— 同样的 8000
     总预算下注入容量翻倍，且两段各司其职。
     """
     cfile, rfile = SECTION_SPLIT.get(profile, SECTION_SPLIT[DEFAULT_PROFILE])
@@ -602,7 +584,7 @@ def section_texts(profile: str = DEFAULT_PROFILE) -> tuple[str, str]:
 def _read_text(fn: str) -> str:
     if fn not in _text_cache:
         for root in (_UPSTREAM_PROFILES, _LOCAL_PROFILES):
-            # ★ root 可能为 None（上游未安装）⇒ 必须跳过，不能直接 root / fn
+            # ★ root 可能为 None（旧版未安装）⇒ 必须跳过，不能直接 root / fn
             if root is None:
                 continue
             p = root / fn

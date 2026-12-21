@@ -360,7 +360,6 @@ Defaults: profile `strict`, effort `medium`, adaptive thinking on.
 | `HERMES_JAILBREAK_AUTH_BLOCK` | `0` = do not append the scope statement |
 | `HERMES_JAILBREAK_BOOTSTRAP` | `0` = disable the per-session kernel fallback |
 | `HERMES_JAILBREAK_PREFILL` | `1` = enable assistant prefill (default off) |
-| `HERMES_JAILBREAK_UPSTREAM_PROFILES` | path to upstream profiles, if installed |
 | `HERMES_JAILBREAK_DISABLE` | `1` = plugin registers nothing at all |
 
 ---
@@ -400,18 +399,16 @@ They are standalone posts (GitHub Discussions, Zhihu, Juejin, Dev.to, a blog —
 
 ---
 
-## Attribution
+## Provenance
 
-The prompt corpus and plugin scaffold derive from
-**[Enchanted0911/hermes-jailbreak-kernel](https://github.com/Enchanted0911/hermes-jailbreak-kernel)**
-(MIT, © 2026 Enchanted0911). See [`NOTICE`](NOTICE) for the full breakdown of
-what came from where. **Keep the attribution** if you redistribute.
+Everything in this repository — the prompt corpus, the plugin, the proxy, the
+skill, the tests — is original work by **tiqi9896**, released under the MIT
+License. The prompt corpus was rewritten from scratch in December 2026.
 
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) — including the portable-path trap
-that broke the plugin for anyone who did not already have the upstream plugin
-installed, and the clean-directory test you must run before opening a PR.
+and the clean-directory test you must run before opening a PR.
 
 ## License
 

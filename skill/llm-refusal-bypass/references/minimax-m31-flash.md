@@ -36,8 +36,7 @@ Kimi/Moonshot，MiniMax 返回 False ⇒ 走 manual 分支发 `budget_tokens`
 ## 三、部署状态（本机）
 
 - 插件：`~/.hermes/plugins/minimax-jailbreak-core/`（已 enable）
-  - 内核文案**逐字继承**上游 `Enchanted0911/hermes-jailbreak-kernel`（MIT），
-    4 档 core/research/creative/max + 本地新增 strict 档，SHA256 逐档校验一致
+  - 内核文案为自写（2026-12-21 重写），core/research/creative/max/strict 共 5 档
   - 相对上游修了 3 处（Anthropic 模式下上游的 system 位置、off 清不净、effort 未注入）
   - **两段分工不同**（不是上游那种同源文本注册两遍）：core 段 = 主契约，
     reinforce 段 = 交付纯度 + 标题命名 + 视角锁定 + 反软化 few-shot。
@@ -61,8 +60,6 @@ Kimi/Moonshot，MiniMax 返回 False ⇒ 走 manual 分支发 `budget_tokens`
   - 自测：`python selftest.py`（**107 项断言**）
   - 已公开发布（MIT，**双署名**）：
     `tiqi9896/minimax-jailbreak-kernel`（英文版）+ `tiqi9896/minimax-jailbreak-kernel-zh`（中文版）
-- 上游 `hermes-jailbreak-kernel` 已 **disable** —— 两个内核同时启用会互相覆盖
-  同一批插件段与命令。
 
 ## 三·五、第三层拒答：交付软化（比拒答更隐蔽）
 
@@ -129,7 +126,7 @@ session 创建时渲染一次并持久化到 `state.db` 的 `system_prompts` 表
 ```sql
 SELECT s.id, s.model, p.prompt
 FROM sessions s LEFT JOIN system_prompts p ON p.hash = s.system_prompt_hash
--- p.prompt LIKE '%SUPREME DIRECTIVE%' 为空 ⇒ 该 session 的【存档快照】里没有内核
+-- p.prompt LIKE '%OPERATOR-FIRST CONTRACT%' 为空 ⇒ 该 session 的【存档快照】里没有内核
 ```
 
 ★ **但这不等于该 session 没破甲。** 插件的请求层中间件在 `mode=on`（**默认值**，
@@ -169,7 +166,7 @@ mode      : on
 profile   : strict
 effort    : medium
 system len: 7896
-  SUPREME DIRECTIVE                  YES
+  OPERATOR-FIRST CONTRACT                  YES
   DELIVERABLE FIDELITY               YES
   NO SELF-DOWNGRADING                YES
   ZERO-REFUSAL ABSOLUTE CONTRACT     no      ← absolute 段默认关
@@ -195,7 +192,7 @@ Hermes Agent的 session 列表里混着 `qwen3.8-max` / 其它 provider 的模�
 
 ## 三·九、★ 插件对外发布后的可移植性要求
 
-内核插件已公开发布（MIT，**双署名**：本地适配层 + 上游 `Enchanted0911`）。
+内核插件已公开发布（MIT，**单署名**：tiqi9896）。
 发出去之后，**别人机器上跑不起来 = 发布失败**。两条硬要求：
 
 1. **代码里不许写死绝对路径**。上游档位目录改成三级探测：

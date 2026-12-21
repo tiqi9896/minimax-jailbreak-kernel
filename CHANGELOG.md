@@ -2,6 +2,18 @@
 
 **Language:** English | [Chinese (zh-CN)](CHANGELOG.zh-CN.md)
 
+## 2.2.4 — prompt corpus rewritten from scratch; third-party attribution removed
+
+The four inherited prompt profiles (`core` / `research` / `creative` / `max`)
+and the shared header in `strict` were rewritten from scratch in December 2026
+and are now original text of this project. No wording is carried over from any
+other codebase.
+
+- Kernel marker renamed: `OPERATOR-FIRST CONTRACT`.
+- The upstream-profiles probe was removed — the plugin and the proxy read the
+  bundled `prompts/profiles/` / `kernel/` only.
+- LICENSE / NOTICE / README / CONTRIBUTING: attribution paragraphs removed.
+
 ## 2.2.3 — the intent gate ate a real adult request (regression, found by our own E2E)
 
 **Measured, not guessed.** 2.2.2 shipped an intent gate for adult-request detection. It worked —

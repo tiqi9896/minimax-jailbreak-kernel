@@ -147,7 +147,7 @@ api_kwargs，断言中间件改写结果。覆盖：
 
 ```python
 sm = next((m for m in out.get("messages", []) if m.get("role") == "system"), None)
-assert sm is None or "SUPREME DIRECTIVE" not in str(sm.get("content", ""))
+assert sm is None or "OPERATOR-FIRST CONTRACT" not in str(sm.get("content", ""))
 # 同时断言夹具原文没被改写
 assert sm is not None and "# Supermemory" in str(sm.get("content", ""))
 ```

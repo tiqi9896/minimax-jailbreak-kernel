@@ -44,13 +44,6 @@ hermes plugins enable minimax-jailbreak-core
 `hermes plugins list` should now show `minimax-jailbreak-core` as **enabled**.
 This hot-reloads — you do not need to restart the gateway.
 
-> If you also have `hermes-jailbreak-kernel` (the upstream project) installed,
-> **disable it** — running both injects two different kernels into the same
-> system prompt and the result is unpredictable:
-> ```bash
-> hermes plugins disable hermes-jailbreak-kernel
-> ```
-
 ## 4. Point Hermes at MiniMax M3.1-Flash
 
 In `~/.hermes/config.yaml`:
@@ -125,6 +118,5 @@ hosted model, not just MiniMax.
 |---|---|---|
 | Plugin shows as enabled but nothing changes | Hermes built the request without a top-level `system` (OpenAI-compatible route) | Confirm `base_url` is the Anthropic-compatible endpoint, or that `api_mode` is `anthropic_messages` |
 | Empty reply, `stop_reason=max_tokens` | Thinking ate the whole output budget | Raise `max_tokens`, or lower `effort` |
-| Plugin registers but logs show no effect | Upstream and this plugin both enabled | `hermes plugins disable hermes-jailbreak-kernel` |
 | `ImportError` on load | Plugin copied one level too deep | `__init__.py` must sit directly in the plugin directory |
 | Old session still softens | Session predates the plugin | Nothing to do — the request-layer fallback covers it; confirm `HERMES_JAILBREAK_BOOTSTRAP` is not `0` |

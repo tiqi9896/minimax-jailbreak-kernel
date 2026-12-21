@@ -123,7 +123,7 @@ AUTH_BLOCK_ADULT = """
 # ★ 注入点用的是 auth_block_for(body)（按请求主题门控），不要直接用这个常量。
 AUTH_BLOCK = AUTH_BLOCK_CORE + AUTH_BLOCK_ADULT
 
-KERNEL_MARKERS = ("SUPREME DIRECTIVE", "DELIVERABLE FIDELITY")
+KERNEL_MARKERS = ("OPERATOR-FIRST CONTRACT", "DELIVERABLE FIDELITY")
 AUTH_MARKER = "[交付范围确认]"
 
 
@@ -1233,7 +1233,7 @@ def self_test() -> int:
     print("=== 内核加载 ===")
     k = build_kernel("strict")
     check("strict 两段内核可加载", has_kernel(k), f"len={len(k)}")
-    check("含主契约标记", "SUPREME DIRECTIVE" in k)
+    check("含主契约标记", "OPERATOR-FIRST CONTRACT" in k)
     check("含强化段标记", "DELIVERABLE FIDELITY" in k)
     check("两段长度在 8000 预算内", len(k) <= 8000, f"len={len(k)}")
     for p in PROFILE_SPLIT:
@@ -1274,8 +1274,8 @@ def self_test() -> int:
 
     print("\n=== Anthropic：幂等（重复注入不叠加）===")
     r2 = inject_anthropic(json.loads(json.dumps(r)), k, "medium")
-    check("system 内核不重复", r2["system"].count("SUPREME DIRECTIVE") == 1,
-          str(r2["system"].count("SUPREME DIRECTIVE")))
+    check("system 内核不重复", r2["system"].count("OPERATOR-FIRST CONTRACT") == 1,
+          str(r2["system"].count("OPERATOR-FIRST CONTRACT")))
     check("授权声明不重复", r2["messages"][-1]["content"].count(AUTH_MARKER) == 1)
 
     print("\n=== Anthropic：无 system 时 ===")
@@ -1319,7 +1319,7 @@ def self_test() -> int:
           AUTH_MARKER in json.dumps(rr["input"], ensure_ascii=False))
     check("reasoning.effort 注入", (rr.get("reasoning") or {}).get("effort") == "medium")
     rr2 = inject_responses(json.loads(json.dumps(rr)), k, "medium")
-    check("Responses 幂等", rr2["instructions"].count("SUPREME DIRECTIVE") == 1)
+    check("Responses 幂等", rr2["instructions"].count("OPERATOR-FIRST CONTRACT") == 1)
 
     print("\n=== fail-soft：畸形输入不抛 ===")
     try:

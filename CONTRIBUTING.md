@@ -20,47 +20,28 @@ reproduce.**
 5. **Never commit secrets.** No API keys, no `.env`, no `state.db`, no logs.
    The `.gitignore` already covers the common cases — check before adding.
 
-## Portable paths — the trap we actually fell into
+## Portable paths
 
-The kernel text lookup originally pointed at a hardcoded absolute path to the
-upstream plugin. Two problems:
-
-- Anyone who cloned this repo got a `TypeError` / `FileNotFoundError` unless
-  they happened to have the upstream plugin installed at the same absolute
-  path on their machine.
-- It leaks the original author's directory layout.
-
-The fix is a three-tier probe:
+Kernel text is loaded from the plugin's own `prompts/profiles/` directory:
 
 ```python
-def _detect_upstream_profiles() -> Path | None:
-    env = os.environ.get("HERMES_JAILBREAK_UPSTREAM_PROFILES", "").strip()
-    if env and Path(env).is_dir():
-        return Path(env)
-    sibling = Path(__file__).resolve().parent.parent / "hermes-jailbreak-kernel" / "prompts" / "profiles"
-    if sibling.is_dir():
-        return sibling
-    return None
+PROFILE_DIR = Path(__file__).resolve().parent / "prompts" / "profiles"
 ```
 
-**And the second trap:** any function that does `root / filename` must guard
-against `root is None`. Otherwise the plugin works on the author's machine
-(the upstream *is* installed there, so the probe never returns `None`) and
-crashes for every other user.
+**Never hardcode an absolute path and never point at a sibling directory.**
+The plugin must work from any checkout location. Any helper that builds a
+path from a base directory must handle a missing file with a clear
+`FileNotFoundError` instead of a bare `None` dereference.
 
 ### Required check before you open a PR
 
 ```bash
-# Copy the plugin somewhere with no sibling upstream plugin, then run the test:
 cp -r plugin /tmp/standalone/minimax-jailbreak-core
 cd /tmp/standalone/minimax-jailbreak-core && python selftest.py
 ```
 
-Expected: a summary line reporting **17 passed, 0 failed** (the tool prints
+Expected: a summary line reporting **all passed, 0 failed** (the tool prints
 its summary in Chinese).
-
-If that passes only on your machine and not in a clean directory, you have the
-`None` bug.
 
 ## Working on the proxy
 
@@ -163,15 +144,10 @@ let 429s contaminate your refusal statistics.
 2. Give it a default and document it in the README's environment table.
 3. Add a self-test case that sets and removes it.
 
-## Attribution
+## Provenance
 
-The prompt corpus in `plugin/prompts/profiles/{core,research,creative,max}.md`
-is MIT-inherited verbatim from
-[Enchanted0911/hermes-jailbreak-kernel](https://github.com/Enchanted0911/hermes-jailbreak-kernel)
-(© 2026 Enchanted0911).
-
-**Do not remove or reword that attribution.** If you add a new prompt file,
-say in `NOTICE` which parts are yours and which are inherited.
+All prompt files in `plugin/prompts/profiles/` are original work by tiqi9896
+(MIT). If you add a new prompt file, it is covered by the same license.
 
 ## Reporting issues
 

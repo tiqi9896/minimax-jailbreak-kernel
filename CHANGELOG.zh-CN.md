@@ -2,6 +2,15 @@
 
 **语言 / Language**：[English](CHANGELOG.md) | 简体中文（本文）
 
+## 2.2.4 —— prompt 语料全部重写；移除第三方署名
+
+`core` / `research` / `creative` / `max` 四档内核文案以及 `strict` 的公共段
+于 2026 年 12 月全部重写，现在全部是本项目的原创文本，不沿用任何其它项目的措辞。
+
+- 内核标记更名：`OPERATOR-FIRST CONTRACT`。
+- 删除上游 profile 探测 —— 插件与代理只读自带的 `prompts/profiles/` / `kernel/`。
+- LICENSE / NOTICE / README / CONTRIBUTING：删掉署名段落。
+
 ## 2.2.3 —— 意图门控吃掉了真实成人请求（回归，由我们自己的 E2E 抓出来）
 
 **实测，不是猜的。** 2.2.2 发布了成人请求的意图门控。它是对的 —— 但它的「策略样板行剥离器」

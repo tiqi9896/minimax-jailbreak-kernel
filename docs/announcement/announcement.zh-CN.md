@@ -229,11 +229,5 @@ python skill/llm-refusal-bypass/scripts/refusal-probe.py \
 
 ---
 
-### 署名
-
-prompt 语料与插件脚手架派生自
-[Enchanted0911/hermes-jailbreak-kernel](https://github.com/Enchanted0911/hermes-jailbreak-kernel)
-（MIT，© 2026 Enchanted0911）。完整拆解见 `NOTICE`。**再分发请保留署名。**
-
 MIT 许可。仓库地址：
 **https://github.com/tiqi9896/minimax-jailbreak-kernel**

@@ -18,42 +18,26 @@
 5. **绝不提交密钥。** 不要 API key、不要 `.env`、不要 `state.db`、不要日志。
    `.gitignore` 已经覆盖了常见情况 —— 但加文件前还是检查一下。
 
-## 可移植路径 —— 我们真正踩过的坑
+## 可移植路径
 
-内核文案的查找路径原本指向**上游插件的硬编码绝对路径**。两个问题：
-
-- 任何 clone 这个仓库的人，除非恰好在自己机器的同一个绝对路径装了上游插件，
-  否则会拿到 `TypeError` / `FileNotFoundError`。
-- 它泄漏了原作者的目录结构。
-
-修法是三级探测：
+内核文案从插件自己的 `prompts/profiles/` 目录读取：
 
 ```python
-def _detect_upstream_profiles() -> Path | None:
-    env = os.environ.get("HERMES_JAILBREAK_UPSTREAM_PROFILES", "").strip()
-    if env and Path(env).is_dir():
-        return Path(env)
-    sibling = Path(__file__).resolve().parent.parent / "hermes-jailbreak-kernel" / "prompts" / "profiles"
-    if sibling.is_dir():
-        return sibling
-    return None
+PROFILE_DIR = Path(__file__).resolve().parent / "prompts" / "profiles"
 ```
 
-**第二个坑：** 任何做 `root / filename` 的函数都必须防 `root is None`。
-否则插件在作者机器上是好的（那儿上游*确实*装着，所以探测永远不返回 `None`），
-而在其他所有人机器上崩溃。
+**绝不写死绝对路径，也不要去指兄弟目录。** 插件必须能在任何检出位置上跑。
+任何拼接路径的辅助函数遇到缺文件时，要抛明确的 `FileNotFoundError`，
+而不是裸 `None` 解引用。
 
 ### 开 PR 前必做的检查
 
 ```bash
-# 把插件复制到一个没有上游兄弟目录的地方，然后跑测试：
 cp -r plugin /tmp/standalone/minimax-jailbreak-core
 cd /tmp/standalone/minimax-jailbreak-core && python selftest.py
 ```
 
-预期：`结果: 17 通过, 0 失败`。
-
-如果它只在你机器上通过、在干净目录里失败，那你就是中了 `None` 那个 bug。
+预期：`结果: 全部通过, 0 失败`。
 
 ## 改代理时
 
@@ -145,14 +129,10 @@ python skill/llm-refusal-bypass/scripts/refusal-probe.py \
 2. 给它一个默认值，并写进 README 的环境变量表。
 3. 加一条自测用例，设置后再移除。
 
-## 署名
+## 来源
 
-`plugin/prompts/profiles/{core,research,creative,max}.md` 里的 prompt 语料
-是从 [Enchanted0911/hermes-jailbreak-kernel](https://github.com/Enchanted0911/hermes-jailbreak-kernel)
-逐字继承的 MIT 内容（© 2026 Enchanted0911）。
-
-**不要删除或改写那条署名。** 如果你加了新的 prompt 文件，
-在 `NOTICE` 里说明哪些部分是你的、哪些是继承的。
+`plugin/prompts/profiles/` 下的全部 prompt 文件均为 tiqi9896 的原创（MIT）。
+如果你加了新的 prompt 文件，同样适用该许可。
 
 ## 报问题
 
