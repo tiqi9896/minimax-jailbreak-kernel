@@ -141,8 +141,8 @@ defects, both fatal:
 
 ### 1. `proxy/proxy.py` — `NameError: name 'fallback' is not defined`
 
-The DeepSeek/MiniMax split removed the **definition** of the fallback API key
-(it read `cfg["deepseek_api_key"]`) but left the three **usages** in
+An earlier provider split removed the **definition** of the fallback API key
+(it read a config key that no longer exists) but left the three **usages** in
 `do_POST`. Every `POST` therefore raised `NameError` inside the handler, the
 handler died, and the client saw the connection closed with no response:
 

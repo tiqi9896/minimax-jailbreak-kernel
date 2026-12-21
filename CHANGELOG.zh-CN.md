@@ -117,8 +117,7 @@
 
 ### 1. `proxy/proxy.py` —— `NameError: name 'fallback' is not defined`
 
-拆分 DeepSeek / MiniMax 时，兜底 API key 的**定义**被删了（原来读
-`cfg["deepseek_api_key"]`），但 `do_POST` 里三处**用法**留着。
+早先拆分 provider 时，兜底 API key 的**定义**被删了（原来读的配置键已不存在），但 `do_POST` 里三处**用法**留着。
 于是每个 `POST` 都在 handler 里抛 `NameError`，handler 直接死掉，
 客户端看到的是「连接被关闭、没有响应」：
 

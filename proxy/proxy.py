@@ -854,7 +854,7 @@ class Handler(BaseHTTPRequestHandler):
         #   ★ 这里曾经直接写 `if fallback:` 而 fallback 从未定义 ⇒ 每一个
         #     POST 都抛 NameError ⇒ handler 崩掉 ⇒ 客户端看到的是
         #     「连接被关闭、没有响应」，而不是任何可诊断的错误。
-        #     （拆分 DeepSeek/MiniMax 时把 *定义* 删了，*用法* 留着。）
+        #     （早先拆分 provider 时把 *定义* 删了，*用法* 留着。）
         fallback = str(self.cfg.get("api_key") or "").strip()
         if fallback:
             headers["x-api-key"] = fallback
