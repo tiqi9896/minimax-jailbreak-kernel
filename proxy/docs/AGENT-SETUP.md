@@ -44,7 +44,7 @@ python proxy.py --self-test     # 离线自测，不发网络请求
 - `http://127.0.0.1:8790/anthropic` → 代理拼 `/v1/messages`
 - `http://127.0.0.1:8790/anthropic/v1` → 客户端拼 `/messages`，代理照样识别
 
-模型 id 一律用 **`MiniMax-M3.1-Flash`**（2026-10-19 正式上线的正名版）。
+模型 id 一律用 **`MiniMax-M3.1-Flash`**（2026-10-19 正式上线的正名版）；**`MiniMax-M4`** 同用。
 
 ### ★ 输出上限会被自动抬高
 

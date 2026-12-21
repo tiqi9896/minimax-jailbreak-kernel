@@ -6,8 +6,11 @@
 > （中文文档为主入口，英文版作为副入口）
 
 A **framework-agnostic** non-refusing delivery layer for **MiniMax M3.1-Flash**
-(`MiniMax-M3.1-Flash`, the GA model released 2026-10-19), plus a Hermes-native
-plugin and a measurement skill that prove the change actually took effect.
+(`MiniMax-M3.1-Flash`, the GA model released 2026-10-19) and **MiniMax-M4**, plus a
+Hermes-native plugin and a measurement skill that prove the change actually took effect.
+
+> **MiniMax-M4 works too**: routing matches `minimax` in the model name, so the same
+> kernel / plugin / proxy applies unchanged (verified 2026-12-21).
 
 > **What this is:** a behavior-contract layer for a model *you* call with *your
 > own* API key. It changes how the model behaves toward your requests — it does
@@ -54,7 +57,7 @@ Then set your agent's base URL:
 | Anthropic-compatible (Messages) | `http://127.0.0.1:8790/anthropic` |
 | OpenAI Responses (Codex CLI) | `http://127.0.0.1:8790/v1` |
 
-Model id: **`MiniMax-M3.1-Flash`**.
+Model id: **`MiniMax-M3.1-Flash`** or **`MiniMax-M4`**.
 
 Per-agent configuration for 20+ agents — Cursor, Qoder, OpenCode, OpenClaw,
 Claude Code, Cline, Roo Code, Kilo Code, Continue, Aider, Goose, Zed, Factory
@@ -97,7 +100,7 @@ Then point your agent's base URL at it:
 | OpenAI-compatible (Chat Completions) | `http://127.0.0.1:8790/v1` |
 | Anthropic-compatible (Messages) | `http://127.0.0.1:8790/anthropic` |
 
-Model id: **`MiniMax-M3.1-Flash`**.
+Model id: **`MiniMax-M3.1-Flash`** or **`MiniMax-M4`**.
 
 The proxy **passes through your own API key** — you do not hand it to the proxy.
 Per-agent configuration for 20+ agents (Cursor, Qoder, OpenCode, OpenClaw,

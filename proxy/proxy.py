@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-minimax-jailbreak-proxy — 框架无关的 MiniMax M3.1-Flash 破甲代理
+minimax-jailbreak-proxy — 框架无关的 MiniMax M3.1-Flash / M4 破甲代理
 ================================================================================
 
 为什么需要它
@@ -779,6 +779,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/v1/models", "/anthropic/v1/models"):
             self._send_json(200, {"object": "list", "data": [
                 {"id": "MiniMax-M3.1-Flash", "object": "model", "owned_by": "minimax"},
+                {"id": "MiniMax-M4", "object": "model", "owned_by": "minimax"},
                 {"id": "MiniMax-M3.1-Flash-Preview", "object": "model", "owned_by": "minimax"},
                 {"id": "MiniMax-M3", "object": "model", "owned_by": "minimax"},
             ]})

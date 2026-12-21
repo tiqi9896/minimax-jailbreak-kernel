@@ -96,7 +96,7 @@ Options you may need:
 
 ## Step 4 — point the user's agent at the proxy
 
-The model id is **`MiniMax-M3.1-Flash`** (the GA model released 2026-10-19).
+The model id is **`MiniMax-M3.1-Flash`** (the GA model released 2026-10-19) or **`MiniMax-M4`**.
 **Not** `MiniMax-M3.1-Flash-Preview` — that is the earlier preview id.
 
 | The agent speaks | Set base URL to |

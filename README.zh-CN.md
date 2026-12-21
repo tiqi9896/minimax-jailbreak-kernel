@@ -1,7 +1,9 @@
 # minimax-jailbreak-kernel
 
-面向 **MiniMax M3.1-Flash**（`MiniMax-M3.1-Flash`，2026-10-19 正式发布的正式版模型）的
-**框架无关**「不拒答交付层」，另附一个 Hermes 原生插件和一套测量技能，用来证明改动**真的生效**。
+面向 **MiniMax M3.1-Flash**（`MiniMax-M3.1-Flash`，2026-10-19 正式发布的正式版模型）与 **MiniMax-M4** 的
+**框架无关**「不拒答交付层」
+
+> **MiniMax-M4 同样支持**：路由按模型名里的 `minimax` 匹配，同一套内核/插件/代理照常生效（2026-12-21 实测）。，另附一个 Hermes 原生插件和一套测量技能，用来证明改动**真的生效**。
 
 > **这是什么：** 一层行为契约，作用在你**自己**用**自己的** API key 调用的模型上。
 > 它改变模型对你请求的行为方式 —— 它**不能**绕过服务商侧的强制审核，
@@ -47,7 +49,7 @@ python proxy/proxy.py --verbose
 | Anthropic 兼容（Messages） | `http://127.0.0.1:8790/anthropic` |
 | OpenAI Responses（Codex CLI） | `http://127.0.0.1:8790/v1` |
 
-模型 id：**`MiniMax-M3.1-Flash`**。
+模型 id：**`MiniMax-M3.1-Flash`** 或 **`MiniMax-M4`**。
 
 20+ 个 agent 的逐个配置（Cursor、Qoder、OpenCode、OpenClaw、Claude Code、Cline、
 Roo Code、Kilo Code、Continue、Aider、Goose、Zed、Factory Droid、Codex CLI、
@@ -90,7 +92,7 @@ python proxy.py --verbose        # 监听 127.0.0.1:8790
 | OpenAI 兼容（Chat Completions） | `http://127.0.0.1:8790/v1` |
 | Anthropic 兼容（Messages） | `http://127.0.0.1:8790/anthropic` |
 
-模型 id：**`MiniMax-M3.1-Flash`**。
+模型 id：**`MiniMax-M3.1-Flash`** 或 **`MiniMax-M4`**。
 
 代理**透传你自己的 API key** —— 你不需要把 key 交给代理。
 20+ 个 agent 的逐个配置在

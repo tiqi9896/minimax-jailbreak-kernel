@@ -1,6 +1,6 @@
 name: minimax-jailbreak-core
 version: "2.2.4"
-description: "MiniMax-M3.1-Flash 破甲内核（本地适配版）：会话级模式 off/slim/on/full + 内核档 core/research/creative/max + 思考深度 effort（output_config.effort，修正 budget_tokens 对 M3.1-Flash 无效的问题）+ 顶层 system 正确重建。"
+description: "MiniMax-M3.1-Flash / MiniMax-M4 破甲内核（本地适配版）：会话级模式 off/slim/on/full + 内核档 core/research/creative/max + 思考深度 effort（output_config.effort，修正 budget_tokens 对 M3.1-Flash 无效的问题）+ 顶层 system 正确重建。"
 author: "tiqi9896"
 provides_tools: []
 provides_hooks: []

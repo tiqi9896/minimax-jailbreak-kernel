@@ -179,7 +179,7 @@ Point your agent at it:
 | OpenAI Responses | `http://127.0.0.1:8790/v1` (routes to `/v1/responses`) |
 
 Model id: **`MiniMax-M3.1-Flash`** (the GA id released 2026-10-19 — not the older
-`-Preview` id).
+`-Preview` id); **`MiniMax-M4`** works the same way.
 
 Per-agent configuration for 20+ agents is in `proxy/docs/AGENT-SETUP.md`.
 

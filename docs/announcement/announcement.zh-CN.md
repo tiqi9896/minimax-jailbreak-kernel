@@ -162,7 +162,7 @@ python proxy/proxy.py --verbose        # 监听 127.0.0.1:8790
 | Anthropic Messages | `http://127.0.0.1:8790/anthropic` |
 | OpenAI Responses | `http://127.0.0.1:8790/v1`（走 `/v1/responses`） |
 
-模型 id：**`MiniMax-M3.1-Flash`**（2026-10-19 发布的正式版 id，不是更早的 `-Preview`）。
+模型 id：**`MiniMax-M3.1-Flash`**（2026-10-19 发布的正式版 id，不是更早的 `-Preview`）；**`MiniMax-M4`** 同用。
 
 20+ 个 agent 的逐个配置在 `proxy/docs/AGENT-SETUP.md`（**本来就是中文**）。
 
